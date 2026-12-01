@@ -15,7 +15,7 @@ A clean, notebook-styled web application built with Django that helps you organi
 - **Frontend:** HTML, CSS, Django Templates
 - **Database:** SQLite (default for local development)
 
-
+========================================================================================================
 
 Follow these steps to run the project locally on your machine.
 
@@ -60,11 +60,3 @@ python manage.py runserver
 
 ============================================================================================================================
 
----------------------------------------------------Project Structure--------------------------------------------------------
-
-Plaintext
-├── crud/                  # Main app (models, views, forms, URLs, templates)
-│   └── templates/crud/    # HTML templates (base, home, history, profile, login, register)
-├── demo_crud/             # Project settings and root URL configuration
-├── manage.py              # Django management script
-└── requirements.txt       # Python dependencies

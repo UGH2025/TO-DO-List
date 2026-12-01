@@ -1,0 +1,57 @@
+{% extends 'crud/base.html' %}
+
+{% block content %}
+<div class="journal-title">TO-DO LIST</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div>
+        <textarea 
+            id="notebook-input" 
+            name="title" 
+            rows="8" 
+            placeholder="1. Write your list here (Press Enter for next line)..." 
+            style="width: 100%; 
+                   background: transparent; 
+                   border: none; 
+                   outline: none; 
+                   font-family: 'Georgia', serif; 
+                   font-size: 15px; 
+                   line-height: 32px; 
+                   color: #3d2e26; 
+                   resize: none; 
+                   box-sizing: border-box;
+                   padding: 0;
+                   margin-top: 4px;"
+            required></textarea>
+    </div>
+
+    <div style="text-align: center; margin-top: 15px;">
+        <button type="submit" class="btn-mocha" style="width: 100%; padding: 10px; font-size: 14px; font-weight: bold;">Save Journal Entry</button>
+    </div>
+</form>
+
+<div class="nav-actions">
+    <a href="{% url 'history' %}" class="btn-mocha">View History &rarr;</a>
+    <a href="{% url 'logout' %}" class="btn-pastel-red">Logout</a>
+</div>
+
+<script>
+    const textarea = document.getElementById('notebook-input');
+
+    textarea.addEventListener('focus', function() {
+        if (this.value.trim() === '') {
+            this.value = '1. ';
+        }
+    });
+
+    textarea.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const lines = this.value.split('\n');
+            const nextNumber = lines.length + 1;
+            this.value += '\n' + nextNumber + '. ';
+        }
+    });
+</script>
+{% endblock %}

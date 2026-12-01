@@ -1,0 +1,59 @@
+{% extends 'crud/base.html' %}
+{% block content %}
+<div class="journal-title" style="font-size: 24px; margin-bottom: 15px;">User Profile</div>
+
+<form method="POST" enctype="multipart/form-data" id="profile-form">
+    {% csrf_token %}
+    
+    <!-- WhatsApp style direct image click upload -->
+    <div style="text-align: center; margin-bottom: 15px;">
+        <div style="position: relative; width: 70px; height: 70px; margin: 0 auto; cursor: pointer;" onclick="document.getElementById('id_profile_picture').click();" title="Click to change profile picture">
+            {% if profile and profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" alt="Profile" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid #3d2e26;">
+            {% else %}
+                <div style="width: 70px; height: 70px; border-radius: 50%; background: #e5d4bc; border: 2px solid #3d2e26; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5a4738; font-weight: bold;">No Image</div>
+            {% endif %}
+            <div style="position: absolute; bottom: 0; right: 0; background: #5c4033; color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px;">📷</div>
+        </div>
+        <div style="display: none;">
+            {{ p_form.profile_picture }}
+        </div>
+    </div>
+
+    <div style="font-size: 14px; line-height: 24px;">
+        <div style="margin-bottom: 10px;">
+            <label style="font-weight: bold; display: block; margin-bottom: 3px;">Username:</label>
+            {{ u_form.username }}
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label style="font-weight: bold; display: block; margin-bottom: 3px;">Email address:</label>
+            {{ u_form.email }}
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; display: block; margin-bottom: 3px;">About:</label>
+            {{ p_form.bio }}
+        </div>
+    </div>
+
+    <button type="submit" class="btn-mocha" style="width: 100%; padding: 10px; font-weight: bold;">Save Changes</button>
+</form>
+
+<div class="nav-actions" style="margin-top: 15px;">
+    <a href="{% url 'todo_home' %}" class="btn-mocha">&larr; Back to To-Do List</a>
+    <a href="{% url 'logout' %}" class="btn-pastel-red">Logout</a>
+</div>
+
+<style>
+    input[type="text"], input[type="email"], textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid #d3c2a8;
+        border-radius: 4px;
+        padding: 6px 8px;
+        font-family: 'Georgia', serif;
+        font-size: 13px;
+        color: #3d2e26;
+        box-sizing: border-box;
+    }
+</style>
+{% endblock %}

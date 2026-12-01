@@ -1,0 +1,41 @@
+{% extends 'crud/base.html' %}
+{% block content %}
+<div class="journal-title" style="font-size: 24px; margin-bottom: 15px;">History</div>
+
+<div style="max-height: 320px; overflow-y: auto; padding-right: 5px;">
+    {% regroup tasks by created_at|date:"F j, Y" as task_list_by_date %}
+    
+    {% for date_group in task_list_by_date %}
+        <!-- Date of Creation Header -->
+        <div style="font-weight: 800; font-size: 16px; color: #7a6352; margin: 15px 0 8px 0; border-bottom: 1px solid #e0d0b8; padding-bottom: 3px;">
+            📅 {{ date_group.grouper }}
+        </div>
+
+        {% for task in date_group.list %}
+            <!-- Individual Task Row matching your sketch -->
+            <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.85); padding: 8px 12px; margin-bottom: 8px; border-radius: 4px; border: 1px solid #d3c2a8; line-height: 24px;">
+                <div style="display: flex; align-items: center; gap: 10px; overflow: hidden;">
+                    <a href="{% url 'toggle_task' task.id %}" style="text-decoration: none; display: flex; align-items: center;">
+                        <input type="checkbox" {% if task.completed %}checked{% endif %} style="cursor: pointer; width: 16px; height: 16px;">
+                    </a>
+                    <div>
+                        {% if task.completed %}
+                            <span style="font-family: 'Georgia', serif; text-decoration: line-through; color: #8c7a6b; font-size: 14px;">{{ forloop.counter }}. {{ task.title }}</span>
+                        {% else %}
+                            <span style="font-family: 'Georgia', serif; color: #3d2e26; font-size: 14px;">{{ forloop.counter }}. {{ task.title }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <a href="{% url 'delete_task' task.id %}" style="color: #a35638; text-decoration: none; font-size: 14px; margin-left: 10px;" title="Delete">🗑️</a>
+            </div>
+        {% endfor %}
+    {% empty %}
+        <p style="text-align: center; color: #8c7a6b; font-style: italic; font-size: 14px; margin-top: 40px;">No journal entries found yet.</p>
+    {% endfor %}
+</div>
+
+<div class="nav-actions">
+    <a href="{% url 'todo_home' %}" class="btn-mocha">&larr; TO DO</a>
+    <a href="{% url 'logout' %}" class="btn-pastel-red">Logout</a>
+</div>
+{% endblock %}

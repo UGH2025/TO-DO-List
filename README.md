@@ -15,7 +15,7 @@ A clean, notebook-styled web application built with Django that helps you organi
 - **Frontend:** HTML, CSS, Django Templates
 - **Database:** SQLite (default for local development)
 
-========================================================================================================
+============================================================================================
 
 Follow these steps to run the project locally on your machine.
 
@@ -58,5 +58,5 @@ python manage.py runserver
 
 ### Open your browser and go to http://127.0.0.1:8000/ to start using the app.
 
-============================================================================================================================
+=============================================================================================================================================================
 
